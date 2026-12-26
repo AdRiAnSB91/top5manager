@@ -1,0 +1,316 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Míster: Fútbol Manager</title>
+<meta name="claude:search" content="Juego de fútbol manager en español con las cinco grandes ligas. Diriges un club, avanzas jornadas, fichas y vendes jugadores, hablas con la plantilla y lees noticias y la carrera por el Balón de Oro.">
+<style>
+:root{--b:#f2f5f1;--c:#fff;--t:#14221a;--a:#137a45;--l:#d5ded7;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--b:#0e1712;--c:#18241d;--t:#e6efe8;--a:#43c47e;--l:#2c3d32;color-scheme:dark}}
+:root[data-theme=dark]{--b:#0e1712;--c:#18241d;--t:#e6efe8;--a:#43c47e;--l:#2c3d32;color-scheme:dark}
+body{margin:0;background:var(--b);color:var(--t);font:15px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:12px}
+button,select,input{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:8px;padding:6px 10px}button{cursor:pointer}.p{border-color:var(--a);color:var(--a);font-weight:700}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.k{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px;margin:8px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid var(--l);text-align:left}
+.k{border:1px solid #ffffff55;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--g1,#2ec5ff) 42%,transparent),#ffffff14 48%,color-mix(in srgb,var(--g2,#ff4fa3) 38%,transparent)),#0b101899;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 #ffffff66,0 8px 24px #0006}
+nav button{border:2px solid var(--x);font-weight:700}nav button.p{background:var(--x);color:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.g .k{margin:0;font-size:20px;font-weight:700}
+.b{display:inline-block;padding:2px 7px;border-radius:6px;color:#fff;font-weight:700;font-size:12px}
+nav{overflow-x:auto}
+@media(max-width:600px){main{padding:8px 8px 90px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#0b1018f2}
+nav button{min-height:48px;padding:3px;font-size:12px;line-height:1.3}
+main{padding-bottom:190px}
+button{touch-action:manipulation}button:active{transform:scale(.96)}
+button[onclick^="act('next'"]{position:fixed;left:12px;right:12px;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:8;min-height:52px;font-size:18px;background:#15803d;color:#fff;box-shadow:0 6px 18px #0009}
+.toast{position:fixed;left:10px;right:10px;bottom:calc(180px + env(safe-area-inset-bottom,0px));z-index:10;background:#111c;margin:0;animation:bye .4s 4s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+button,select,input{min-height:44px;font-size:16px}select,input{max-width:100%}
+.k{padding:10px;border-radius:16px}
+.cards,.cards tbody,.cards tr,.cards td{display:block}.cards tr:first-child{display:none}
+.cards tr{border-bottom:2px solid #ffffff44;padding:8px 0}
+.cards td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;border:0;padding:3px 0}
+.cards td::before{content:attr(data-l);opacity:.7}.cards td select{flex:1;min-width:0}}
+</style></head><body><main id="m"></main><script>
+const D={"Premier League":`Arsenal:88:Raya,Saliba,Rice,Saka
+Manchester City:88:Donnarumma,Rúben Dias,Rodri,Haaland
+Liverpool:87:Alisson,Van Dijk,Wirtz,Isak
+Chelsea:84:Robert Sánchez,Reece James,Palmer,João Pedro
+Manchester United:83:Lammens,De Ligt,Bruno Fernandes,Šeško
+Tottenham:81:Vicario,Van de Ven,Maddison,Solanke
+Aston Villa:82:Emiliano Martínez,Konsa,Tielemans,Watkins
+Newcastle:81:Pope,Botman,Bruno Guimarães,Woltemade
+Brighton:79:Verbruggen,Van Hecke,Baleba,Mitoma
+Bournemouth:78:Petrović,Senesi,Tyler Adams,Evanilson
+Brentford:78:Kelleher,Collins,Jordan Henderson,Igor Thiago
+Crystal Palace:78:Dean Henderson,Lacroix,Wharton,Mateta
+Everton:78:Pickford,Tarkowski,Dewsbury-Hall,Ndiaye
+Fulham:78:Leno,Andersen,Iwobi,Raúl Jiménez
+Nottingham Forest:79:Sels,Murillo,Gibbs-White,Chris Wood
+Leeds:76:Darlow,Rodon,Ampadu,Calvert-Lewin
+Sunderland:76:Roefs,Ballard,Xhaka,Brobbey
+Coventry:73:Rushworth,Bobby Thomas,Grimes,Haji Wright
+Ipswich:73:Walton,O'Shea,Matusiwa,Hirst
+Hull:72:Pandur,Charlie Hughes,Slater,McBurnie`,
+"LaLiga":`Real Madrid:89:Courtois,Militão,Bellingham,Mbappé
+Barcelona:89:Joan García,Cubarsí,Pedri,Lamine Yamal
+Atlético de Madrid:85:Oblak,Le Normand,Koke,Julián Álvarez
+Athletic Club:81:Unai Simón,Vivian,Sancet,Nico Williams
+Villarreal:81:Luiz Júnior,Foyth,Parejo,Ayoze Pérez
+Real Betis:80:Álvaro Valles,Natan,Isco,Cucho Hernández
+Real Sociedad:79:Remiro,Zubeldia,Brais Méndez,Oyarzabal
+Celta:78:Radu,Starfelt,Fran Beltrán,Borja Iglesias
+Valencia:77:Agirrezabala,Tárrega,Pepelu,Hugo Duro
+Sevilla:76:Vlachodimos,Kike Salas,Agoumé,Isaac Romero
+Osasuna:77:Sergio Herrera,Catena,Aimar Oroz,Budimir
+Getafe:76:David Soria,Djené,Arambarri,Borja Mayoral
+Rayo Vallecano:76:Batalla,Lejeune,Isi Palazón,De Frutos
+Espanyol:76:Dmitrović,Cabrera,Edu Expósito,Puado
+Alavés:75:Sivera,Tenaglia,Antonio Blanco,Toni Martínez
+Elche:74:Iñaki Peña,Affengruber,Aleix Febas,André Silva
+Levante:74:Ryan,Dela,Pablo Martínez,Etta Eyong
+Deportivo:74:Germán Parreño,Loureiro,Mario Soriano,Yeremay
+Racing Santander:73:Ezkieta,Manu Hernando,Íñigo Vicente,Andrés Martín
+Málaga:73:Alfonso Herrero,Einar Galilea,Larrubia,Chupe`,
+"Serie A":`Inter:86:Josep Martínez,Bastoni,Barella,Lautaro Martínez
+Napoli:84:Meret,Buongiorno,McTominay,Højlund
+Juventus:83:Di Gregorio,Bremer,Locatelli,Yıldız
+Milan:83:Maignan,Pavlović,Modrić,Rafael Leão
+Roma:82:Svilar,Mancini,Manu Koné,Malen
+Atalanta:81:Carnesecchi,Scalvini,Éderson,Scamacca
+Como:81:Butez,Diego Carlos,Nico Paz,Douvikas
+Lazio:78:Provedel,Romagnoli,Rovella,Zaccagni
+Bologna:79:Skorupski,Lucumí,Ferguson,Orsolini
+Fiorentina:78:De Gea,Pongračić,Fagioli,Moise Kean
+Torino:75:Israel,Coco,Vlašić,Simeone
+Udinese:75:Okoye,Kristensen,Karlström,Davis
+Genoa:75:Leali,Vásquez,Frendrup,Colombo
+Sassuolo:75:Murić,Idzes,Thorstvedt,Berardi
+Parma:74:Suzuki,Circati,Bernabé,Pellegrino
+Cagliari:74:Caprile,Mina,Deiola,Sebastiano Esposito
+Lecce:73:Falcone,Gaspar,Ramadani,Štulić
+Venezia:72:Stanković,Svoboda,Busio,Adorante
+Frosinone:71:Palmisani,Monterisi,Calò,Ghedjemis
+Monza:72:Thiam,Izzo,Pessina,Petagna`,
+"Bundesliga":`Bayern Múnich:89:Neuer,Upamecano,Kimmich,Harry Kane
+Borussia Dortmund:83:Kobel,Schlotterbeck,Nmecha,Guirassy
+Bayer Leverkusen:82:Flekken,Tapsoba,Aleix García,Schick
+RB Leipzig:81:Gulácsi,Orban,Schlager,Rômulo
+Stuttgart:80:Nübel,Chabot,Stiller,Undav
+Eintracht Fráncfort:79:Zetterer,Koch,Larsson,Burkardt
+Friburgo:78:Atubolu,Ginter,Grifo,Höler
+Hoffenheim:77:Baumann,Hranáč,Avdullahu,Asllani
+Mainz:76:Batz,Kohr,Nadiem Amiri,Tietz
+Borussia Mönchengladbach:76:Nicolas,Elvedi,Reitz,Tabaković
+Werder Bremen:75:Backhaus,Friedl,Stage,Boniface
+Augsburgo:75:Dahmen,Gouweleeuw,Rexhbeçaj,Claude-Maurice
+Union Berlín:75:Rønnow,Doekhi,Khedira,Ilić
+Colonia:74:Schwäbe,Hübers,Martel,El Mala
+Hamburgo:74:Heuer Fernandes,Vušković,Remberg,Glatzel
+Schalke 04:73:Karius,Katić,Schallenberg,Džeko
+Paderborn:70:Seimen,Scheller,Castañeda,Bilbija
+Elversberg:70:Kristof,Pinckert,Conde,Ebnoutalib`,
+"Ligue 1":`PSG:90:Safonov,Marquinhos,Vitinha,Dembélé
+Marsella:80:Rulli,Balerdi,Højbjerg,Gouiri
+Mónaco:80:Hrádecký,Kehrer,Camara,Balogun
+Lyon:79:Greif,Niakhaté,Tolisso,Šulc
+Lille:79:Özer,Alexsandro,André,Giroud
+Lens:79:Risser,Sarr,Thomasson,Thauvin
+Estrasburgo:78:Penders,Doukouré,Barco,Panichelli
+Rennes:78:Samba,Rouault,Rongier,Lepaul
+Niza:76:Diouf,Bard,Boudaoui,Wahi
+Toulouse:75:Restes,McKenzie,Cásseres,Gboho
+Paris FC:75:Trapp,Otávio,Lopez,Immobile
+Brest:74:Majecki,Chardonnet,Magnetti,Ajorque
+Auxerre:73:Léon,Diomandé,Owusu,Sinayoko
+Lorient:73:Mvogo,Talbi,Abergel,Bamba
+Angers:72:Koffi,Lefort,Belkhdim,Peter
+Le Havre:72:Diaw,Lloris,Seko,Soumaré
+Troyes:71:Hamel,Adeline,Diop,Bentayeb
+Le Mans:70:Kocik,Yohou,Quarshie,Gueye`};
+const X=Object.fromEntries(`Torino=|Maripán,Ismajli,Lazaro|Casadei,Ilkhan|Adams,Zapata
+Udinese=|Solet,Kabasele,Zemura|Atta,Piotrowski|Zaniolo,Buksa
+Genoa=|Østigård,Martín,Norton-Cuffy|Malinovskyi,Messias|Vitinha,Ekuban
+Sassuolo=|Muharemović,Walukiewicz,Doig|Matić,Koné|Laurienté,Pinamonti
+Parma=|Delprato,Valenti,Valeri|Keita,Sørensen|Oristanio,Cutrone
+Cagliari=|Luperto,Zappa,Obert|Adopo,Gaetano|Luvumbo,Borrelli
+Lecce=|Tiago Gabriel,Veiga,Gallo|Coulibaly,Berisha|Banda,Pierotti
+Venezia=|Schingtienne,Sverko,Haps|Doumbia,Pérez|Yeboah,Fila
+Frosinone=|Bracaglia,Oyono,Cittadini|Koutsoupias,Gelli|Kvernadze,Raimondo
+Monza=|Carboni,Birindelli,Ravanelli|Obiang,Colpani|Mota,Caprari
+Eintracht Fráncfort=|Theate,Collins,Brown|Skhiri,Götze|Uzun,Knauff
+Friburgo=|Lienhart,Kübler,Treu|Eggestein,Manzambi|Adamu,Beste
+Hoffenheim=|Kabak,Coufal,Bernardo|Kramarić,Prömel|Lemperle,Touré
+Mainz=|Da Costa,Mwene,Widmer|Sano,Lee|Nebel,Weiper
+Borussia Mönchengladbach=|Scally,Diks,Ullrich|Engelhardt,Stöger|Kleindienst,Honorat
+Werder Bremen=|Pieper,Weiser,Coulibaly|Lynen,Schmid|Njinmah,Grüll
+Augsburgo=|Matsima,Giannoulis,Schlotterbeck|Massengo,Jakić|Tietz,Essende
+Union Berlín=|Leite,Trimmel,Rothe|Schäfer,Kemlein|Burke,Jeong
+Colonia=|Heintz,Sebulonsen,Lund|Kamiński,Jóhannesson|Ache,Bülter
+Hamburgo=|Elfadli,Muheim,Capaldo|Lokonga,Vieira|Königsdörffer,Philippe
+Schalke 04=|Kurucay,Ayhan,Gantenbein|El-Faouzi,Antwi-Adjei|Karaman,Sylla
+Paderborn=|Brackelmann,Hansen|Obermair,Baur|Michel,Marino
+Elversberg=|Rohr,Neubauer,Günther|Poreba,Petkov|Mokwa,Schmahl
+Lille=|Mandi,Meunier,Perraud|Bouaddi,Haraldsson|Fernandez-Pardo,Igamane
+Lens=|Baidoo,Udol,Aguilar|Sangaré,Haidara|Édouard,Saïd
+Estrasburgo=|Omobamidele,Chilwell,Guéla Doué|El Mourabet,Lemaréchal|Enciso,Godo
+Rennes=|Brassier,Seidu,Merlin|Blas,Tamari|Embolo
+Niza=|Dante,Clauss,Oppong|Sanson,Vanhoutte|Moffi,Cho
+Toulouse=|Nicolaisen,Cresswell,Sidibé|Dønnum,Sierro|Magri,Emersonn
+Paris FC=|Mbow,Kolodziejczak,De Smet|Kebbal,Marchetti|Krasso,Geubbels
+Brest=|Lala,Locko,Coulibaly|Chotard,Del Castillo|Balde,Doumbia
+Auxerre=|Akpa,Mensah,Senaya|Danois,El Azzouzi|Mara,Faivre
+Lorient=|Yongwa,Meïté,Silva|Avom,Makengo|Pagis,Tosin
+Angers=|Camara,Ekomié,Arcus|Capelle,Belkebla|Chérif,Sbaï
+Le Havre=|Sangante,Zouaoui,Nego|Touré,Ndiaye|Kechta,Samatta
+Troyes=|Monfray,Boura,Diaz|Ripart,Mille|Detourbet
+Le Mans=|Eyoum,Voyer,Vargas|Cossier,Lauray|Ribelin,Dussenne
+Arsenal=|Gabriel,Timber,Calafiori|Ødegaard,Zubimendi|Gyökeres,Martinelli
+Manchester City=|Gvardiol,Matheus Nunes,Aït-Nouri|Foden,Reijnders|Doku,Cherki
+Liverpool=|Konaté B,Frimpong,Kerkez|Szoboszlai,Mac Allister|Ekitike,Gakpo
+Chelsea=|Colwill,Fofana|Caicedo,Enzo Fernández|Pedro Neto,Estêvão
+Manchester United=|Maguire,Dalot,Yoro|Mainoo,Mason Mount|Cunha,Mbeumo
+Tottenham=|Cristian Romero,Pedro Porro,Udogie|Bentancur,Kudus|Richarlison,Xavi Simons
+Aston Villa=|Pau Torres,Cash,Digne|McGinn,Onana|Buendía,Morgan Rogers
+Newcastle=|Schär,Burn,Livramento|Joelinton|Barnes,Wissa
+Brighton=|Dunk,Veltman,De Cuyper|Gómez (Diego),Ayari|Welbeck,Minteh
+Bournemouth=|Truffert,Adam Smith,Diakité|Alex Scott,Christie|Kluivert,Kroupi
+Brentford=|Van den Berg,Ajer,Kayode|Yarmolyuk,Jensen|Schade
+Crystal Palace=|Richards,Muñoz,Mitchell|Kamada,Hughes|Ismaïla Sarr,Nketiah
+Everton=|Branthwaite,O'Brien,Mykolenko|Garner,Gueye|Barry
+Fulham=|Bassey,Robinson,Castagne|Berge,Lukić|Rodrigo Muniz,Kevin
+Nottingham Forest=|Milenković,Williams,Aina|Sangaré,Yates|Igor Jesus,Hudson-Odoi
+Leeds=|Struijk,Bijol,Gudmundsson|Stach,Tanaka|Nmecha (Lukas),Okafor
+Sunderland=|Alderete,Mukiele,Reinildo|Sadiki,Le Fée|Isidor
+Coventry=|Latibeaudiere,Kitching,Van Ewijk|Eccles,Torp|Thomas-Asante,Sakamoto
+Ipswich=|Greaves,Leif Davis,Woolfenden|Cajuste|Clarke
+Hull=|Egan,Coyle,Giles|Crooks,Hadziahmetović|Joseph,Millar
+Inter=|Acerbi,Akanji,Dimarco|Çalhanoğlu,Zieliński|Thuram,Bonny
+Napoli=|Di Lorenzo,Rrahmani,Olivera|Lobotka,De Bruyne|Politano,Neres
+Juventus=|Kalulu,Gatti,Cambiaso|Thuram (Khéphren),McKennie|David,Conceição
+Milan=|Tomori,Gabbia,Estupiñán|Rabiot,Fofana (Youssouf)|Pulisic,Nkunku
+Roma=|Ndicka,Hermoso,Angeliño|Cristante,Pellegrini|Dybala,Soulé
+Atalanta=|Hien,Kossounou,Zappacosta|De Roon,Pašalić|De Ketelaere,Krstović
+Como=|Kempf,Valle,Smolčić|Perrone,Da Cunha|Diao,Addai
+Lazio=|Gila,Marušić,Tavares|Dele-Bashiru|Isaksen,Dia
+Bologna=|Heggem,Miranda,Holm|Freuler,Odgaard|Castro,Cambiaghi
+Fiorentina=|Ranieri,Dodô,Gosens|Mandragora,Guðmundsson|Piccoli,Solomon
+Bayern Múnich=|Tah,Davies,Laimer|Musiala,Pavlović (Aleksandar)|Olise,Luis Díaz
+Borussia Dortmund=|Anton,Ryerson,Bensebaini|Sabitzer|Beier,Adeyemi
+Bayer Leverkusen=|Badé,Quansah,Grimaldo|Palacios,Maza|Kofane,Tella
+RB Leipzig=|Lukeba,Raum,Henrichs|Seiwald,Baumgartner|Nusa,Diomande
+Stuttgart=|Jeltsch,Mittelstädt,Vagnoman|Karazor,Führich|Demirović,Leweling
+PSG=|Hakimi,Pacho,Nuno Mendes|João Neves,Fabián Ruiz|Kvaratskhelia,Doué
+Marsella=|Aguerd,Medina,Emerson|Kondogbia,Timothy Weah|Greenwood,Paixão
+Mónaco=|Salisu,Vanderson,Caio Henrique|Zakaria,Golovin|Minamino,Akliouche
+Lyon=|Mata,Tagliafico,Maitland-Niles|Tessmann,Morton|Fofana (Malick),Nuamah
+Real Madrid=Lunin|Alexander-Arnold,Rüdiger,Huijsen,Carreras,Mendy|Valverde,Tchouaméni,Camavinga,Arda Güler|Vinícius Júnior,Rodrygo,Endrick
+Barcelona=Szczęsny|Koundé,Araújo,Eric García,Balde,Gerard Martín|Frenkie de Jong,Gavi,Fermín López,Dani Olmo|Raphinha,Ferran Torres,Anthony Gordon
+Atlético de Madrid=Musso|Marcos Llorente,Giménez,Hancko,Pubill,Ruggeri|Barrios,Álex Baena,Johnny Cardoso|Sørloth,Giuliano Simeone,Lookman
+Athletic Club=Padilla|Areso,Paredes,Yuri Berchiche,Laporte|Jauregizar,Ruiz de Galarreta,Unai Gómez|Iñaki Williams,Guruzeta,Berenguer
+Villarreal=Arnau Tenas|Mouriño,Rafa Marín,Sergi Cardona,Pau Navarro|Pape Gueye,Comesaña,Moleiro|Gerard Moreno,Mikautadze,Buchanan
+Real Betis=Pau López|Bellerín,Bartra,Diego Llorente,Ricardo Rodríguez|Fornals,Lo Celso,Marc Roca,Amrabat|Antony,Abde,Bakambu
+Real Sociedad=Marrero|Aramburu,Jon Martín,Ćaleta-Car,Sergio Gómez|Turrientes,Sučić,Carlos Soler|Take Kubo,Barrenetxea,Óskarsson
+Celta=Iván Villar|Javi Rodríguez,Marcos Alonso,Carreira,Mingueza|Ilaix Moriba,Hugo Sotelo,Swedberg|Iago Aspas,Jutglà,Pablo Durán
+Valencia=Dimitrievski|Foulquier,Diakhaby,Copete,Gayà|Javi Guerra,Almeida,Luis Rioja|Danjuma,Diego López,Ramazani
+Sevilla=Nyland|Carmona,Marcão,Suazo,Azpilicueta|Sow,Manu Bueno|Akor Adams,Ejuke,Alfon
+Osasuna=Aitor Fernández|Rosier,Boyomo,Juan Cruz,Herrando|Torró,Moncayola,Rubén García|Víctor Muñoz,Raúl García de Haro,Kike Barja
+Getafe=Letáček|Juan Iglesias,Domingos Duarte,Diego Rico,Abqar|Luis Milla,Mario Martín,Neyou|Adrián Liso,Abu Kamara
+Rayo Vallecano=Cárdenas|Ratiu,Luiz Felipe,Pep Chavarría,Mumin|Óscar Valentín,Unai López,Pedro Díaz|Álvaro García,Alemão,Camello
+Espanyol=Fortuño|El Hilali,Calero,Riedel,Carlos Romero|Pol Lozano,Urko González,Pere Milla|Roberto Fernández,Kike García,Dolan
+Alavés=Raúl Fernández|Jonny Otto,Pacheco|Ibáñez,Carlos Vicente,Denis Suárez|Mariano Díaz,Boyé
+Elche=Dituro|Bigas,Pedrosa,Chust|Marc Aguado,Germán Valera|Rafa Mir,Álvaro Rodríguez
+Levante=Pablo Cuñat|Toljan,Elgezabal,Manu Sánchez|Oriol Rey,Vencedor,Carlos Álvarez|Iván Romero,Morales
+Deportivo=Álvaro Fernández|Ximo Navarro,Barcia,Escudero|Villares,Diego Gómez,Mella|Stoichkov,Eddahchouri
+Racing Santander=Eriksson|Michelin,Javi Castro,Mario García|Aldasoro,Peio Canales|Arana,Villalibre
+Málaga=Carlos López|Puga,Diego Murillo,Dani Sánchez|Izan Merino,Dotor,Joaquín Muñoz|Adrián Niño,Dani Lorenzo`.split("\n").map(x=>x.split("=")));
+const V=Object.fromEntries("Mbappé:180,Lamine Yamal:200,Pedri:150,Bellingham:140,Vinícius Júnior:130,Julián Álvarez:100,Haaland:180,Saka:130,Palmer:110,Wirtz:110,Isak:100,Rice:120,Valverde:110,Arda Güler:90,Raphinha:80,Cubarsí:80,Huijsen:60,Tchouaméni:70,Camavinga:50,Rodrygo:50,Endrick:35,Courtois:15,Militão:30,Rüdiger:8,Alexander-Arnold:60,Carreras:45,Koundé:60,Balde:45,Gavi:40,Fermín López:70,Dani Olmo:60,Ferran Torres:45,Anthony Gordon:65,Joan García:40,Oblak:18,Barrios:60,Álex Baena:45,Nico Williams:60,Sancet:35,Unai Simón:25,Oyarzabal:30,Take Kubo:30,Iago Aspas:2,Parejo:1,Isco:5,Antony:35,Marcos Alonso:1,Azpilicueta:2,Koke:5,Harry Kane:65,Neuer:4,Kimmich:40,Dembélé:100,Vitinha:110,Lautaro Martínez:85,Barella:60,Modrić:4,Van Dijk:15,Rodri:75,Bruno Fernandes:40,Giroud:1,Džeko:1,Immobile:2,De Gea:4,Yıldız:75,Nico Paz:65".split(",").map(x=>{const[n,v]=x.split(":");return[n,+v]}));
+const BY={};`1984:Modrić
+1985:Parejo,Thiago Silva,Dante
+1986:Neuer,Džeko,Giroud,Azpilicueta,Jesús Navas,Bartra
+1987:Iago Aspas,Acerbi,Kyle Walker,Isco B
+1988:Immobile,De Bruyne B,Acerbi B
+1989:Trapp,Budimir
+1990:De Gea,Szczęsny,Trimmel,Marcos Alonso,Kondogbia
+1991:Van Dijk,Casemiro,Bellerín B,Thauvin
+1992:Courtois,Koke,Isco,Isco B,De Bruyne,Casemiro B,Oblak,Alisson,Pickford B,Xhaka
+1993:Harry Kane,Rüdiger,Oblak,Iñaki Williams B,Kimmich B
+1994:Alisson B,Rulli,Raphinha B,Pickford,Iñaki Williams,Bernardo,Marquinhos,Raúl Jiménez B,Bruno Fernandes
+1995:Kimmich,Maddison B,Lo Celso B,Grimaldo,Berenguer,Raúl García de Haro B
+1996:Rodri,Lautaro Martínez B,Raphinha,Dembélé B,Bruno Guimarães B,Oyarzabal B,Kvernadze B
+1997:Lautaro Martínez,Dembélé,Rodri B,Barella,Frenkie de Jong,Oyarzabal,Watkins B,Rúben Dias,Bruno Guimarães,Ødegaard B
+1998:Mbappé,Valverde,Koundé,Ødegaard,Dani Olmo,Merino,Militão,Alexander-Arnold,Hakimi,Upamecano
+1999:Isak,Araújo,Mac Allister B,Vitinha B,Unai Simón B
+2000:Vinícius Júnior,Haaland,Julián Álvarez,Tchouaméni,Szoboszlai,Vitinha,Kvaratskhelia B,Sancet,Ferran Torres,Barella B
+2001:Saka,Rodrygo,Joan García,Gyökeres B,Kvaratskhelia,Eric García
+2002:Pedri,Nico Williams,Palmer,Camavinga,Fermín López B,Saliba B,Gravenberch
+2003:Bellingham,Wirtz,Musiala,Balde,Fermín López,Barrios,Gvardiol B
+2004:Gavi,Arda Güler B
+2005:Arda Güler,Yıldız,Huijsen,João Neves B,Doué,Mainoo
+2006:Endrick,Yoro
+2007:Lamine Yamal,Cubarsí,Estêvão`.split("\n").forEach(l=>{const[y,n]=l.split(":");n.split(",").forEach(x=>{if(!x.endsWith(" B"))BY[x]=BY[x]||+y})});
+function setAge(p,off){if(p.age)return;let h=0;for(const c of p.n)h=(h*31+c.charCodeAt(0))>>>0;p.est=BY[p.n]?0:1;p.age=(BY[p.n]?2026-BY[p.n]:20+h%13)+off}
+const fa=a=>a>=35?.7:a>=33?.8:a>=30?.9:1,EDAD=p=>p.age+(p.est?"*":"");
+const HIS=Object.fromEntries(`Premier League=Liverpool,Nottingham Forest,2*Liverpool,Aston Villa,3*Liverpool,Everton,Liverpool,Everton,Liverpool,Arsenal,Liverpool,Arsenal,Leeds,2*Manchester United,Blackburn,2*Manchester United,Arsenal,3*Manchester United,Arsenal,Manchester United,Arsenal,2*Chelsea,3*Manchester United,Chelsea,Manchester United,Manchester City,Manchester United,Manchester City,Chelsea,Leicester,Chelsea,2*Manchester City,Liverpool,4*Manchester City,Liverpool,Arsenal
+LaLiga=Atlético,3*Real Madrid,2*Real Sociedad,2*Athletic,Barcelona,5*Real Madrid,4*Barcelona,Real Madrid,Atlético,Real Madrid,2*Barcelona,Deportivo,Real Madrid,Valencia,Real Madrid,Valencia,2*Barcelona,2*Real Madrid,3*Barcelona,Real Madrid,Barcelona,Atlético,2*Barcelona,Real Madrid,2*Barcelona,Real Madrid,Atlético,Real Madrid,Barcelona,Real Madrid,2*Barcelona
+Serie A=2*Juventus,Milan,Inter,2*Juventus,Roma,Juventus,Verona,Juventus,Napoli,Milan,Inter,Napoli,Sampdoria,3*Milan,Juventus,Milan,2*Juventus,Milan,Lazio,Roma,2*Juventus,Milan,Desierto,5*Inter,Milan,9*Juventus,Inter,Milan,Napoli,Inter,Napoli,Inter
+Bundesliga=Mönchengladbach,Colonia,Hamburgo,2*Bayern,2*Hamburgo,Stuttgart,3*Bayern,Werder Bremen,2*Bayern,Kaiserslautern,Stuttgart,Werder Bremen,Bayern,2*Dortmund,Bayern,Kaiserslautern,3*Bayern,Dortmund,Bayern,Werder Bremen,2*Bayern,Stuttgart,Bayern,Wolfsburg,Bayern,2*Dortmund,11*Bayern,Leverkusen,2*Bayern
+Ligue 1=Nantes,Mónaco,Estrasburgo,Nantes,Saint-Étienne,Mónaco,Nantes,2*Burdeos,PSG,Burdeos,Mónaco,4*Marsella,Desierto,PSG,Nantes,Auxerre,Mónaco,Lens,Burdeos,Mónaco,Nantes,7*Lyon,Burdeos,Marsella,Lille,Montpellier,4*PSG,Mónaco,3*PSG,Lille,5*PSG`.split("\n").map(x=>x.split("="))),ORO=`Beckenbauer,Simonsen,2*Keegan,2*Rummenigge,Paolo Rossi,3*Platini,Belanov,Gullit,2*Van Basten,Matthäus,Papin,Van Basten,Roberto Baggio,Stoichkov,Weah,Sammer,Ronaldo Nazário,Zidane,Rivaldo,Figo,Owen,Ronaldo Nazário,Nedvěd,Shevchenko,Ronaldinho,Cannavaro,Kaká,Cristiano Ronaldo,4*Messi,2*Cristiano Ronaldo,Messi,2*Cristiano Ronaldo,Modrić,Messi,No entregado,Messi,Benzema,Messi,Rodri,Dembélé,Harry Kane`;
+const serie=t=>t.split(",").flatMap(x=>{const[a,b]=x.split("*");return b?Array(+a).fill(b):[a]});
+function historia(){const c=serie(HIS[liga]),n={};c.filter(x=>x!="Desierto").forEach(x=>n[x]=(n[x]||0)+1);const top=Object.entries(n).sort((a,b)=>b[1]-a[1]);
+return sel()+`<h3>Títulos en 50 temporadas</h3>`+tb(["Club","Ligas"],top)+`<h3>Campeón por temporada</h3>`+tb(["Temporada","Campeón"],c.map((x,i)=>[`${1976+i}/${String(1977+i).slice(2)}`,x]).reverse())+`<h3>Balón de Oro 1976-2026</h3>`+tb(["Año","Ganador"],serie(ORO).map((x,i)=>[1976+i,x]).reverse())}
+const POS=["Portero","Defensa","Centrocampista","Delantero"],$=Math.random,R=n=>Math.floor($()*n),pick=a=>a[R(a.length)];
+const KEY="mister-v4";let S,tab="Inicio",liga="LaLiga",q="",msg="",jor=null;
+const val=p=>Math.max(1,Math.round((p.v||Math.pow(Math.max(p.r-62,1)/10,3.2)*5)*fa(p.age||25)));
+function calendar(n){let a=[...Array(n).keys()],o=[];for(let r=0;r<n-1;r++){o.push(a.slice(0,n/2).map((x,i)=>r%2?[a[n-1-i],x]:[x,a[n-1-i]]));a.splice(1,0,a.pop())}return o.concat(o.map(j=>j.map(([x,y])=>[y,x])))}
+function reset(){S.res={};S.hist={};S.goals={};jor=null;S.day=0;S.teams.forEach(t=>{t.s=[0,0,0,0,0,0];t.p.forEach(p=>p.g=0)});S.cal={};for(const l in D)S.cal[l]=calendar(S.teams.filter(t=>t.l==l).length)}
+function start(name){const teams=[];let id=0;for(const l in D)D[l].split("\n").forEach(line=>{const[n,r,ps]=line.split(":");const mk=(nm,pos,rt)=>({id:id++,n:nm,pos,r:rt,v:V[nm],m:70,g:0,h:-1});const p=ps.split(",").map((x,i)=>mk(x,i,+r+(i==3?2:0)));
+(X[n]||"").split("|").forEach((g,pos)=>g&&g.split(",").forEach((x,i)=>p.push(mk(x,pos,+r-3-Math.min(i,4)))));p.forEach(x=>setAge(x,0));teams.push({n,l,p})});
+S={teams,me:teams.findIndex(t=>t.n==name),year:2026,news:["Comienza la temporada. ¡Suerte, míster!"]};S.money=Object.fromEntries("Real Madrid:180,Barcelona:110,Atlético de Madrid:100,Athletic Club:40,Villarreal:40,Real Betis:30,Real Sociedad:35,Celta:18,Valencia:15,Sevilla:12,Osasuna:12,Getafe:6,Rayo Vallecano:8,Espanyol:10,Alavés:8,Elche:7,Levante:6,Deportivo:12,Racing Santander:7,Málaga:6,Arsenal:170,Manchester City:200,Liverpool:180,Chelsea:170,Manchester United:150,Tottenham:130,Aston Villa:80,Newcastle:110,Brighton:80,Bournemouth:65,Brentford:55,Crystal Palace:55,Everton:55,Fulham:50,Nottingham Forest:70,Leeds:55,Sunderland:55,Coventry:35,Ipswich:40,Hull:30,Inter:80,Napoli:75,Juventus:90,Milan:80,Roma:55,Atalanta:65,Como:80,Lazio:20,Bologna:35,Fiorentina:35,Bayern Múnich:150,Borussia Dortmund:75,Bayer Leverkusen:80,RB Leipzig:75,Stuttgart:50,Eintracht Fráncfort:50,PSG:200,Marsella:45,Mónaco:50,Lyon:20,Lille:30,Lens:30,Estrasburgo:60,Rennes:45,Niza:25".split(",").map(x=>x.split(":").map((v,i)=>i?+v:v)))[name]||(l=>l=="Premier League"?30:10)(teams[S.me].l);S.start=S.money;S.log=[];liga=teams[S.me].l;reset();save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function eleven(t){const need=[1,4,3,3];return need.flatMap((k,pos)=>t.p.filter(p=>p.pos==pos).sort((a,b)=>((t.xi||[]).includes(b.id)-(t.xi||[]).includes(a.id))||(b.r+b.m/12-a.r-a.m/12)).slice(0,k))}
+function swap(out,inn){const me=S.teams[S.me];me.xi=eleven(me).map(p=>p.id==out?inn:p.id);save();draw()}
+const xiTable=me=>{const xi=eleven(me);return "<h3>Once inicial (4-3-3)</h3>"+tb(["Posición","Titular","Edad","Media","Cambiar por"],xi.map(p=>[PC(p.pos),p.n,EDAD(p),p.r,`<select aria-label="Cambiar a ${p.n}" onchange="swap(${p.id},+this.value)"><option>Elegir suplente</option>${me.p.filter(x=>x.pos==p.pos&&!xi.includes(x)).map(x=>`<option value="${x.id}">${x.n} (${x.r})</option>`).join("")}</select>`]))+"<p><small>* Edad estimada</small></p><h3>Plantilla</h3>"};
+const force=t=>eleven(t).reduce((a,p)=>a+p.r+(p.m-70)/10,0)/eleven(t).length;
+function goals(x){let L=Math.exp(-x),k=0,p=1;do{k++;p*=$()}while(p>L);return k-1}
+function play(h,a){const sc=[[],[]],d=(force(h)-force(a))/10,g=[goals(1.45*Math.exp(d*.55)),goals(1.15*Math.exp(-d*.55))];
+[h,a].forEach((t,i)=>{const f=g[i],c=g[1-i],s=t.s,w=f>c,e=f==c;s[0]++;s[w?1:e?2:3]++;s[4]+=f;s[5]+=c;const xi=eleven(t);for(let k=0;k<f;k++){const x=$();const pool=xi.filter(p=>p.pos==(x<.65?3:x<.9?2:1));if(pool.length){const q=pick(pool);q.g++;sc[i].push(q.n)}}
+t.p.forEach(p=>p.m=Math.max(20,Math.min(100,p.m+(xi.includes(p)?(w?3:e?0:-3):-1))))});g.sc=sc;return g}
+const pts=t=>t.s[1]*3+t.s[2];
+const table=l=>S.teams.filter(t=>t.l==l).sort((a,b)=>pts(b)-pts(a)||(b.s[4]-b.s[5])-(a.s[4]-a.s[5])||b.s[4]-a.s[4]);
+const balon=()=>S.teams.flatMap(t=>t.p.map(p=>({p,t,v:p.r*2+p.g*3+pts(t)/3}))).sort((a,b)=>b.v-a.v).slice(0,10);
+const maxDay=()=>S.cal[S.teams[S.me].l].length;
+const nombre=id=>"Álex,Bruno,Carlos,Dani,Enzo,Fabio,Gael,Hugo,Iker,Jon,Leo,Marco,Nico,Óscar,Pablo,Rafa,Saúl,Teo,Unai,Víctor,Yago,Mateo,Adrián".split(",")[id%23]+" "+"Navarro,Ortega,Serrano,Molina,Castro,Rubio,Vidal,Lozano,Herrera,Peña,Cano,Prieto,Ramos,Blanco,Suárez,Marín,Iglesias,Santana,Moreau,Ferrari,Keller,Bennett,Duarte,Rinaldi,Weiss,Laurent,Cortés,Vega,Salas".split(",")[id%29]+" 🌱";
+function veteranos(){const me=S.teams[S.me],news=[];let id=Math.max(...S.teams.flatMap(t=>t.p.map(p=>p.id)));S.teams.forEach(t=>{t.p=t.p.filter(p=>{setAge(p,S.year-2026);p.age++;const fuera=p.age>=34&&$()<(p.age-33)*.2;if(fuera&&(t==me||p.r>=83))news.push(`👋 ${p.n} (${t.n}) se retira a los ${p.age} años`);if(!fuera){if(p.age<=23)p.r=Math.min(90,p.r+1+R(3));else if(p.age>=33)p.r-=1+R(2);if(p.v&&p.age>=33)p.v=Math.max(1,Math.round(p.v*.8))}return!fuera});[1,4,3,3].forEach((k,pos)=>{while(t.p.filter(p=>p.pos==pos).length<k){const base=Math.round(force(t))||75;t.p.push({id:++id,n:nombre(id),pos,r:base-6+R(5),m:75,g:0,h:-1,age:17+R(3)});if(t==me)news.push(`🌱 Sube un canterano: ${nombre(id)} (${POS[pos]})`)}})});return news}
+function next(){if(S.over)return;if(S.day>=maxDay()){const w=balon()[0];S.news=[`🏆 Balón de Oro ${S.year+1}: ${w.p.n} (${w.t.n})`,...Object.keys(D).map(l=>`${table(l)[0].n} gana la ${l}`)];const z=Math.max(5,Math.round(S.start*.5)-table(S.teams[S.me].l).indexOf(S.teams[S.me]));S.money+=z;S.log.unshift(["Premios",S.year+"/"+(S.year+1),z]);if(table(S.teams[S.me].l)[0]==S.teams[S.me])S.titles=(S.titles||0)+1;if(S.year>=2045){S.over=true;S.news.unshift("🏁 Fin de tu carrera tras 20 temporadas");return}S.news=S.news.concat(veteranos());S.year++;reset();return}
+const me=S.teams[S.me],out=[];for(const l in D){const j=S.cal[l][S.day];if(!j)continue;S.res=S.res||{};S.hist=S.hist||{};if(!S.hist[l]){S.hist[l]=[];if(S.res[l])S.hist[l][S.resDay-1]=S.res[l]}const T=S.teams.filter(t=>t.l==l);S.res[l]=[];S.hist[l][S.day]=S.res[l];jor=null;let best;j.forEach(([x,y])=>{const g=play(T[x],T[y]);S.res[l].push([T[x].n,T[y].n,g[0],g[1]]);const txt=`${T[x].n} ${g[0]}-${g[1]} ${T[y].n}`,sum=g[0]+g[1];if(!best||sum>best[1])best=[txt,sum];if(T[x]==me||T[y]==me){const c={};g.sc[T[x]==me?0:1].forEach(n=>c[n]=(c[n]||0)+1);S.goals=S.goals||{};S.goals[S.day+1]=Object.entries(c).map(([n,k])=>k>1?`${n} (${k})`:n).join(", ")||"nadie marcó";out.push("🥅 Goleadores: "+S.goals[S.day+1]);msg=txt;S.money+=T[x]==me?1:0;out.push("⚽ Tu partido: "+txt)}});out.push(`${l}: partidazo ${best[0]}. Líder: ${table(l)[0].n}`)}
+S.day++;S.resDay=S.day;const b=balon()[0];out.push(`🥇 ${b.p.n} encabeza la carrera por el Balón de Oro`);const r=pick(S.teams.filter(t=>t!=me));out.push(`🗣️ Rumor: ${r.n} estudia ofertas por ${pick(r.p.slice(0,4)).n}`);S.news=out.concat(S.news).slice(0,60)}
+const find=id=>{for(const t of S.teams){const p=t.p.find(p=>p.id==id);if(p)return[p,t]}};
+function act(a,id){const me=S.teams[S.me];msg="";
+if(a=="next"){next();globalThis.scrollTo?.(0,0)}
+if(a=="buy"){const[p,t]=find(id),c=Math.round(val(p)*1.1);if(S.money<c)msg="No tienes presupuesto suficiente.";else if(t.p.filter(x=>x.pos==p.pos).length<=1)msg=t.n+" se niega a vender.";else{S.money-=c;S.log.unshift(["Fichaje",p.n,-c]);t.p.splice(t.p.indexOf(p),1);me.p.push(p);p.m=85;S.news.unshift(`✍️ OFICIAL: ${p.n} ficha por ${me.n} (${c} M€)`);msg="¡Fichado "+p.n+"!"}}
+if(a=="sell"){const[p]=find(id);if(me.p.filter(x=>x.pos==p.pos).length<=[1,4,3,3][p.pos])msg="Te quedarías sin jugadores en esa posición.";else{me.p.splice(me.p.indexOf(p),1);pick(S.teams.filter(t=>t!=me)).p.push(p);S.money+=val(p);S.log.unshift(["Venta",p.n,val(p)]);msg=p.n+" vendido por "+val(p)+" M€."}}
+if(a.startsWith("talk")){const[p]=find(id);if(p.h==S.year*100+S.day)msg="Ya has hablado con "+p.n+" esta jornada.";else{p.h=S.year*100+S.day;const k=a[4],d=k=="1"?4+R(8):k=="2"?($()<.6?14:-8):(p.m<60?15:2);p.m=Math.max(20,Math.min(100,p.m+d));msg=`${p.n}: «${d>8?"¡Gracias, míster! Me voy a dejar la piel.":d>0?"De acuerdo, míster.":"No me ha gustado nada eso…"}» (moral ${d>0?"+":""}${d})`}}
+save();draw()}
+const C={Inicio:"#15864a",Club:"#0f766e",Plantilla:"#2563eb",Fichajes:"#d97706",Ligas:"#7c3aed",Noticias:"#dc2626",Historia:"#92400e"};
+const tag=(t,c)=>`<span class="b" style="background:${c}">${t}</span>`,PC=i=>tag(POS[i],["#b45309","#2563eb","#15803d","#dc2626"][i]);
+const shield=n=>{const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7),w=n.split(" "),i=(w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase();return `<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M2 2H22V16Q21 23 12 27Q3 23 2 16Z" fill="hsl(${h},60%,38%)" stroke="hsl(${(h+50)%360},80%,65%)" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${i}</text></svg>`};
+const crest=n=>`<img src="escudos/${n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.svg" width="28" height="32" alt="" style="vertical-align:middle;margin-right:6px">`;
+const row=(a,b,mid,mine)=>`<div style="display:grid;grid-template-columns:1fr 52px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--l);font-weight:${a==mine||b==mine?700:400}"><span style="text-align:right">${a} ${crest(a)}</span><b style="text-align:center">${mid}</b><span>${crest(b)}${b}</span></div>`;
+function jornadas(me){const T=S.teams.filter(t=>t.l==liga),cal=S.cal[liga],n=cal.length,last=Math.max(1,Math.min(S.day,n)),j=Math.min(jor||last,n);
+const panel=d=>{const res=((S.hist||{})[liga]||[])[d-1]||(d==S.resDay?(S.res||{})[liga]:null),played=d<=S.day;return `<div class="k"><h3>${played?"Resultados":"Partidos por disputar"} · Jornada ${d}</h3>${played&&res?res.map(r=>row(r[0],r[1],r[2]+" - "+r[3],me.n)).join("")+(liga==me.l&&(S.goals||{})[d]?`<p>⚽ <b>Tus goleadores:</b> ${S.goals[d]}</p>`:""):(played?"<p>Esta jornada se jugó antes de la actualización y no se guardaron los marcadores.</p>":"")+cal[d-1].map(([x,y])=>row(T[x].n,T[y].n,played?"–":"vs",me.n)).join("")}</div>`};
+return sel()+` <select aria-label="Jornada" onchange="jor=+this.value;draw()">${cal.map((x,i)=>`<option value="${i+1}" ${i+1==j?"selected":""}>Jornada ${i+1}</option>`).join("")}</select>`+panel(j)+(!jor&&S.day>0&&S.day<n?panel(S.day+1):"")}
+const B=(t,a,id,c="")=>`<button class="${c}" onclick="act('${a}',${id})">${t}</button>`;
+const tb=(h,r)=>`<div class="k"><table class="${h.some(x=>x==""||x=="Cambiar por"||x=="Hablar / vender")?"cards":""}"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map((y,i)=>`<td data-l="${h[i]}">${y}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const sel=()=>`<select onchange="liga=this.value;draw()">${Object.keys(D).map(l=>`<option ${l==liga?"selected":""}>${l}</option>`).join("")}</select>`;
+let X0,Y0;globalThis.addEventListener?.("touchstart",e=>{X0=e.target.closest("nav,select,input,.k table:not(.cards)")?null:e.touches[0].clientX;Y0=e.touches[0].clientY},{passive:true});
+globalThis.addEventListener?.("touchend",e=>{if(!S||X0==null)return;const dx=e.changedTouches[0].clientX-X0,dy=e.changedTouches[0].clientY-Y0;if(Math.abs(dx)<90||Math.abs(dy)>50)return;const t=["Inicio","Club","Plantilla","Fichajes","Ligas","Noticias","Historia"],i=t.indexOf(tab)+(dx<0?1:-1);if(t[i]){tab=t[i];msg="";draw();scrollTo(0,0)}},{passive:true});
+function draw(){const m=document.getElementById("m");if(!S){m.innerHTML=`<h1>⚽ Míster</h1><p>Elige tu club :</p><select id="c">${Object.keys(D).map(l=>`<optgroup label="${l}">${D[l].split("\n").filter(x=>X[x.split(":")[0]]).map(x=>`<option>${x.split(":")[0]}</option>`).join("")}</optgroup>`).join("")}</select> <button class="p" onclick="start(document.getElementById('c').value);draw()">Empezar</button>`;return}
+const me=S.teams[S.me],list=[...me.p].sort((a,b)=>a.pos-b.pos||b.r-a.r);let h="";
+if(tab=="Inicio"){const j=S.cal[me.l][S.day],T=S.teams.filter(t=>t.l==me.l),g=j&&j.find(x=>x.some(i=>T[i]==me));h=`<div class="g">${[["📅 Temporada",S.year+"/"+(S.year+1)%100,"#2563eb"],["⏱️ Jornada",S.day+"/"+maxDay(),"#7c3aed"],["🏆 Posición",table(me.l).indexOf(me)+1+"º · "+pts(me)+" pts","#d97706"],["💪 Fuerza",force(me).toFixed(1),"#dc2626"]].map(([a,v,c])=>`<div class="k" style="--x:${c}"><small>${a}</small><br>${v}</div>`).join("")}</div><div class="k"><p>${g?`Próximo: <b>${T[g[0]].n} vs ${T[g[1]].n}</b>`:"Temporada terminada"}</p>${S.over?`<b>🏁 Carrera terminada: 20 temporadas y ${S.titles||0} ligas ganadas.</b>`:B(g?"Continuar ▶":"Nueva temporada ▶","next",0,"p")}<p><small>Temporada ${S.year-2025} de 20</small></p></div>`}
+if(tab=="Inicio"){const r=((S.res||{})[me.l]||[]).find(x=>x[0]==me.n||x[1]==me.n),g=(S.goals||{})[S.day];if(S.day&&r)h+=`<div class="k"><h3>Tu último partido · Jornada ${S.day}</h3>${row(r[0],r[1],r[2]+" - "+r[3],me.n)}<p style="font-size:18px">⚽ <b>Goles de tu equipo:</b> ${g||"no se guardaron; los verás desde la próxima jornada"}</p></div>`;h+=jornadas(me)}
+if(tab=="Historia")h=historia();
+if(tab=="Club"){const pos=table(me.l).indexOf(me)+1,st=[...S.teams.filter(t=>t.l==me.l)].sort((a,b)=>force(b)-force(a)).indexOf(me)+1,goal=st<=4?4:st<=10?10:17;h=`<div class="g">${[["💰 Para fichar",S.money+" M€","#0f766e"],["🏦 Presupuesto inicial",S.start+" M€","#2563eb"],["👥 Valor plantilla",me.p.reduce((a,p)=>a+val(p),0)+" M€","#7c3aed"],["🧾 Jugadores",me.p.length,"#d97706"],["🎯 Objetivo",goal==17?"Salvarse":"Top "+goal,"#dc2626"],["🤝 Directiva",S.day<3?"A la espera":pos<=goal?"Contenta":"Preocupada","#15803d"],["😊 Moral media",Math.round(me.p.reduce((a,p)=>a+p.m,0)/me.p.length),"#be185d"]].map(([a,v,c])=>`<div class="k" style="--x:${c}"><small>${a}</small><br>${v}</div>`).join("")}</div><h3>Movimientos</h3>`+(S.log.length?tb(["Tipo","Detalle","M€"],S.log.map(x=>[x[0],x[1],x[2]>0?"+"+x[2]:x[2]])):`<div class="k">Aún no hay fichajes ni ventas.</div>`)}
+if(tab=="Plantilla")h=xiTable(me)+tb(["Jugador","Edad","Media","Moral","Goles","Hablar / vender"],list.map(p=>[p.n+" "+PC(p.pos),EDAD(p),p.r,tag(p.m,p.m>=75?"#15803d":p.m>=50?"#b45309":"#dc2626"),p.g,B("👏 Elogiar","talk1",p.id)+B("🔥 Exigir","talk2",p.id)+B("🤝 Apoyar","talk3",p.id)+B(`Vender ${val(p)}M`,"sell",p.id)]));
+if(tab=="Fichajes"){const all=S.teams.filter(t=>t!=me&&(q||t.l==liga)).flatMap(t=>t.p.map(p=>[p,t])).filter(([p,t])=>(p.n+" "+t.n).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b[0].r-a[0].r).slice(0,40);h=`${sel()} <input placeholder="Jugador o equipo + Enter" value="${q.replace(/"/g,"")}" onchange="q=this.value;draw()">`+tb(["Jugador","Club","Pos","Edad","Media",""],all.map(([p,t])=>[p.n,t.n,PC(p.pos),EDAD(p),p.r,B(Math.round(val(p)*1.1)+" M€","buy",p.id)]))}
+if(tab=="Ligas")h=sel()+tb(["#","Equipo","PJ","G","E","P","DG","Pts"],table(liga).map((t,i)=>[i+1,crest(t.n)+(t==me?`<b>${t.n}</b>`:t.n),...t.s.slice(0,4),t.s[4]-t.s[5],pts(t)]));
+if(tab=="Noticias")h=`<h3>Carrera por el Balón de Oro</h3>`+tb(["#","Jugador","Club","Goles"],balon().map((x,i)=>[i+1,x.p.n,x.t.n,x.p.g]))+`<div class="k">${S.news.map(n=>`<p>${n}</p>`).join("")}</div>`;
+m.style.setProperty("--x",C[tab]);document.documentElement.dataset.theme="dark";const tl=["Inicio","Ligas","Fichajes","Historia"].includes(tab)?liga:me.l;const[c1,c2]={"Premier League":["#3b1466","#00a6a6"],"LaLiga":["#7a1020","#f08a24"],"Serie A":["#06286b","#12b5e5"],"Bundesliga":["#2b0b0b","#e0342b"],"Ligue 1":["#0b1f3a","#a6d609"]}[tl];const[g1,g2]={"Premier League":["#00e5ff","#ff4fa3"],"LaLiga":["#ffc247","#2ec5ff"],"Serie A":["#22e3c2","#9b7bff"],"Bundesliga":["#ffd166","#5eead4"],"Ligue 1":["#c6f432","#38bdf8"]}[tl];m.style.setProperty("--g1",g1);m.style.setProperty("--g2",g2);document.body.style.cssText=`min-height:100vh;background:radial-gradient(circle at 10% 0,#ffffff55,transparent 30%),radial-gradient(circle at 90% 0,#ffffff55,transparent 30%),linear-gradient(115deg,transparent 58%,${c2}88 58% 66%,transparent 66% 70%,${c2}55 70% 73%,transparent 73%),repeating-linear-gradient(90deg,#ffffff0a 0 60px,transparent 60px 120px),linear-gradient(160deg,${c1},#070b12 75%) fixed`;m.innerHTML=`<h2>${me.n}</h2><nav>${["Inicio","Club","Plantilla","Fichajes","Ligas","Noticias","Historia"].map(x=>`<button style="--x:${C[x]}" class="${x==tab?"p":""}" onclick="tab='${x}';msg='';draw();scrollTo(0,0)">${{Inicio:"🏠",Club:"💰",Plantilla:"👕",Fichajes:"✍️",Ligas:"🏆",Noticias:"📰",Historia:"📚"}[x]} ${x}</button>`).join("")}<button onclick="if(this.dataset.ok){S=null;tab='Inicio';msg='';try{localStorage.removeItem(KEY)}catch(e){}draw()}else{this.dataset.ok=1;this.textContent='¿Seguro? Pulsa otra vez'}">Reiniciar</button></nav>${msg?`<div class="k toast" role="status" onclick="msg='';this.remove()">${msg}</div>`:""}${h}`}
+try{S=JSON.parse(localStorage.getItem(KEY));if(S){liga=S.teams[S.me].l;S.teams.forEach(t=>t.p.forEach(p=>{if(p.n.startsWith("Canterano "))p.n=nombre(p.id);setAge(p,S.year-2026)}))}}catch(e){S=null}draw();
+</script></body></html>
